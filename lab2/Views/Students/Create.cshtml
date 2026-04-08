@@ -1,0 +1,47 @@
+﻿@model lab2.Models.Student
+
+@{
+    ViewBag.Title = "Добавление студента";
+}
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+
+    @Html.LabelFor(m => m.LastName)
+    @Html.EditorFor(m => m.LastName)
+    @Html.ValidationMessageFor(m => m.LastName)
+
+    @Html.LabelFor(m => m.FirstName)
+    @Html.EditorFor(m => m.FirstName)
+    @Html.ValidationMessageFor(m => m.FirstName)
+
+    @Html.LabelFor(m => m.BirthDate)
+    @Html.EditorFor(m => m.BirthDate)
+    @Html.ValidationMessageFor(m => m.BirthDate)
+
+    @Html.LabelFor(m => m.Phone)
+    @Html.EditorFor(m => m.Phone)
+    @Html.ValidationMessageFor(m => m.Phone)
+
+    @Html.LabelFor(m => m.Email)
+    @Html.EditorFor(m => m.Email)
+    @Html.ValidationMessageFor(m => m.Email)
+
+    @Html.LabelFor(m => m.Group)
+    @Html.EditorFor(m => m.Group)
+    @Html.ValidationMessageFor(m => m.Group)
+
+    @Html.LabelFor(m => m.AverageGrade)
+    @Html.EditorFor(m => m.AverageGrade)
+    @Html.ValidationMessageFor(m => m.AverageGrade)
+
+    @Html.LabelFor(m => m.EducationForm)
+    @Html.EditorFor(m => m.EducationForm)
+    @Html.ValidationMessageFor(m => m.EducationForm)
+
+    <input type="submit" value="Создать" class="btn btn-default" />
+}
+
+@Html.ActionLink("Назад", "Index")

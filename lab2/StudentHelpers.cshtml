@@ -1,0 +1,12 @@
+﻿@helper ShowStudentInfoExternal(lab2.Models.Student s)
+{
+    <div style="margin-top: 20px; padding: 15px; border: 2px solid green; border-radius: 5px;">
+        <h4>Информация через ВНЕШНИЙ вспомогательный метод</h4>
+        <p><strong>ФИО:</strong> @s.LastName @s.FirstName</p>
+        <p><strong>Телефон:</strong> @s.Phone</p>
+        <p><strong>Email:</strong> @s.Email</p>
+        <p><strong>Группа:</strong> @s.Group</p>
+        <p><strong>Средний балл:</strong> @s.AverageGrade</p>
+        <p><strong>Форма обучения:</strong> @s.EducationForm</p>
+    </div>
+}

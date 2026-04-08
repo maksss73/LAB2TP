@@ -1,0 +1,34 @@
+﻿@model lab2.Models.Student
+
+@{
+    ViewBag.Title = "Информация о студенте";
+
+    bool useExternal = TempData["UseExternalHelper"] != null && (bool)TempData["UseExternalHelper"];
+}
+
+<h2>Подробная информация о студенте</h2>
+
+<div>
+    @Html.LabelForModel()
+    <hr />
+    @Html.DisplayForModel()
+</div>
+
+<br />
+
+@helper ShowStudentInfo(lab2.Models.Student s, bool external)
+{
+    <div style="padding:15px; border:2px solid @(external ? "green" : "blue"); border-radius:5px; margin-top:10px;">
+        <h4>Информация через @(external ? "внешний" : "внутренний") вспомогательный метод</h4>
+        <p><strong>ФИО:</strong> @s.LastName @s.FirstName</p>
+        <p><strong>Группа:</strong> @s.Group</p>
+        <p><strong>Телефон:</strong> @s.Phone</p>
+        <p><strong>Средний балл:</strong> @s.AverageGrade</p>
+    </div>
+}
+
+@ShowStudentInfo(Model, useExternal)
+
+<p>
+    @Html.ActionLink("Назад к списку", "Index")
+</p>
